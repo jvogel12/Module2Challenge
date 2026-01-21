@@ -1,0 +1,24 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "MPG Calculator";
+}
+
+<h1>MPG Calculator</h1>
+<p>Find out how many MPG you are getting!</p>
+
+<form method="post">
+    <label for="MilesDriven">Miles Driven:</label>
+    <input type="number" id="MilesDriven" name="MilesDriven" required min="1" />
+
+    <label for="GallonsUsed">Gallons Used:</label>
+    <input type="number" id="GallonsUsed" name="GallonsUsed" required min="1" />
+
+    <button type="submit">Calculate</button>
+</form>
+
+@if (Model.ShowResult)
+{
+    <p>With @Model.MilesDriven miles driven and @Model.GallonsUsed gallons used:</p>
+    <p>You got @Model.MilesPerGallon MPG.</p>
+}
